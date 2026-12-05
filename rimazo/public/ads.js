@@ -8,7 +8,7 @@
  */
 (function () {
   const ADS = {
-    client: '',
+    client: 'ca-pub-5497502361624769',
     slots: { home: '', guia: '' },
   };
 
@@ -38,11 +38,15 @@
   }
 
   if (!ADS.client) return;
-  const s = document.createElement('script');
-  s.async = true;
-  s.crossOrigin = 'anonymous';
-  s.src = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADS.client}`;
-  document.head.append(s);
+  // Las páginas ya llevan la etiqueta de AdSense en el <head> (la que pide Google para verificar la web);
+  // si alguna no la tiene, se añade aquí.
+  if (!document.querySelector('script[src*="pagead2.googlesyndication.com"]')) {
+    const s = document.createElement('script');
+    s.async = true;
+    s.crossOrigin = 'anonymous';
+    s.src = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADS.client}`;
+    document.head.append(s);
+  }
   wireCookieLinks();
   fillSlots();
 })();
