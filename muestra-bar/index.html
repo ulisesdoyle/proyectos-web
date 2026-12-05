@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bar Ribera · Tapas, brasa y menú del día</title>
+<meta name="description" content="Bar Ribera: desayunos, tapas, carnes a la brasa y menú del día. Proyecto de muestra.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500&family=DM+Sans:wght@500;700&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+:root{
+  --crema:#EDE3CF; --lino:#E0D3B8; --piedra:#C2B393; --nuez:#7D7356;
+  --tinta:#1F2A22; --verde:#2F4A35; --verde-osc:#1C2E22; --oro:#C9973E;
+  --serif:'Fraunces',Georgia,serif; --sans:'DM Sans',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--crema);color:var(--tinta);font-family:var(--sans);font-weight:500;font-size:15px;line-height:1.45;letter-spacing:-.01em;-webkit-font-smoothing:antialiased}
+img{display:block;width:100%;height:100%;object-fit:cover}
+a{color:inherit}
+.cap{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--nuez)}
+h1,h2,h3{font-family:var(--serif);font-weight:300;text-transform:uppercase;letter-spacing:-.035em;line-height:.88}
+.btn{display:inline-block;border:1px solid currentColor;border-radius:3px;padding:16px 24px;font-size:13px;text-transform:uppercase;letter-spacing:.04em;text-decoration:none;color:inherit;transition:background .2s,color .2s}
+.btn.fill{background:var(--verde);border-color:var(--verde);color:var(--crema)}
+.btn:hover{background:var(--oro);border-color:var(--oro);color:var(--verde-osc)}
+.rule{border-top:1px solid var(--piedra)}
+
+/* NAV + HERO */
+.hero{position:relative;height:860px;color:var(--crema);overflow:hidden}
+.hero>img{position:absolute;inset:0;object-position:50% 40%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,18,14,.65) 0%,rgba(12,18,14,.2) 22%,rgba(12,18,14,.5) 44%,rgba(12,18,14,.93) 78%,rgba(12,18,14,.97) 100%),linear-gradient(90deg,rgba(12,18,14,.55) 0%,rgba(12,18,14,0) 70%)}
+nav{position:absolute;top:0;left:0;right:0;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:28px 64px}
+.brand{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--crema)}
+.badge{width:64px;height:64px;flex-shrink:0}
+.brand b{font-family:var(--serif);font-weight:400;font-size:22px;letter-spacing:-.02em;text-transform:uppercase;line-height:1}
+.brand small{display:block;font-family:'Pinyon Script',cursive;font-size:20px;color:var(--oro);text-transform:none;letter-spacing:0;margin-top:-2px}
+.links{display:flex;gap:34px;font-size:13px;text-transform:uppercase;letter-spacing:.05em}
+.links a{color:var(--crema);text-decoration:none}
+.links a:hover{color:var(--oro)}
+.greca{height:22px;background-color:var(--crema);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M0 9.1H9.1V0.9H2.3V6.3H6.5V3.7H4.6' fill='none' stroke='%232F4A35' stroke-width='1.3' stroke-linecap='square'/%3E%3C/svg%3E");background-size:22px 22px;background-repeat:repeat-x}
+.greca.dark{background-color:var(--verde-osc);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M0 9.1H9.1V0.9H2.3V6.3H6.5V3.7H4.6' fill='none' stroke='%23C9973E' stroke-width='1.3' stroke-linecap='square'/%3E%3C/svg%3E")}
+.hero-content{position:absolute;z-index:2;left:64px;right:64px;bottom:64px}
+.meta{display:flex;justify-content:space-between;margin-bottom:22px;font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:rgba(237,227,207,.85);text-shadow:0 1px 10px rgba(0,0,0,.6)}
+.hero h1{font-size:108px;max-width:1000px;font-weight:500;letter-spacing:-.03em;line-height:.9;color:#F5EEDF;text-shadow:0 2px 24px rgba(0,0,0,.45)}
+.hero h1 em{font-style:italic;font-weight:500;color:#E3B865}
+.hero-row{display:flex;justify-content:space-between;align-items:flex-end;margin-top:34px}
+.hero-row p{max-width:440px;font-size:17px;color:#F5EEDF;text-shadow:0 1px 12px rgba(0,0,0,.5)}
+.hero-row .ctas{display:flex;gap:12px}
+.hero .btn.fill{background:var(--crema);color:var(--verde-osc);border-color:var(--crema)}
+
+/* MARQUEE */
+.marquee{background:var(--verde);color:var(--crema);padding:22px 0;white-space:nowrap;overflow:hidden;font-family:var(--serif);font-weight:300;font-size:34px;text-transform:uppercase;letter-spacing:-.02em}
+.marquee .track{display:inline-block;animation:mq 40s linear infinite}
+.marquee span{color:var(--oro);margin:0 22px;font-size:22px;vertical-align:middle}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* LA CASA */
+.casa{display:grid;grid-template-columns:1fr 1.15fr;gap:80px;padding:140px 64px 130px;align-items:center}
+.casa h2{font-size:84px;margin:18px 0 30px}
+.casa p{max-width:470px;margin-bottom:16px;color:#4b5246}
+.casa .firma{font-family:'Pinyon Script',cursive;font-size:40px;color:var(--verde);margin:22px 0 0}
+.casa figure{position:relative;height:620px}
+.casa figure>img{object-position:50% 50%}
+.casa figcaption{position:absolute;left:0;bottom:-30px;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--nuez)}
+.stamp{position:absolute;right:-30px;top:-50px;width:170px;height:170px;border-radius:50%;border:6px solid var(--crema);overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.15)}
+
+/* CARTA */
+.carta{padding:0 64px 140px}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;padding:40px 0 48px}
+.sec-head h2{font-size:96px}
+.sec-head p{max-width:340px;color:#4b5246}
+.platos{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.plato .ph{height:440px;overflow:hidden}
+.plato .ph img{transition:transform .6s}
+.plato:hover .ph img{transform:scale(1.04)}
+.plato .row{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--piedra);padding:20px 0 14px}
+.plato h3{font-size:36px}
+.plato .tag{font-size:11px;text-transform:uppercase;letter-spacing:.08em;border:1px solid var(--piedra);border-radius:3px;padding:5px 8px;color:var(--nuez);white-space:nowrap}
+.plato p{padding-top:12px;color:#4b5246;max-width:360px}
+.mas{display:grid;grid-template-columns:repeat(4,1fr);margin-top:56px;border-top:1px solid var(--piedra)}
+.mas div{padding:22px 0;border-bottom:1px solid var(--piedra);font-family:var(--serif);font-weight:300;font-size:26px;text-transform:uppercase;letter-spacing:-.02em}
+.mas div:not(:nth-child(4n)){border-right:1px solid var(--piedra);padding-right:20px}
+.mas div:not(:nth-child(4n+1)){padding-left:24px}
+
+/* MENU DEL DIA */
+.menu{background:var(--verde-osc);color:var(--crema);display:grid;grid-template-columns:1fr 1fr;min-height:820px}
+.menu .txt{padding:120px 64px}
+.menu .cap{color:var(--oro)}
+.menu h2{font-size:120px;margin:20px 0 34px}
+.menu ul{list-style:none;border-top:1px solid rgba(237,227,207,.25);max-width:520px}
+.menu li{display:flex;justify-content:space-between;padding:18px 0;border-bottom:1px solid rgba(237,227,207,.25);font-size:15px}
+.menu li span:last-child{color:rgba(237,227,207,.65)}
+.menu li.precio{font-family:var(--serif);font-size:30px;font-weight:300;padding:22px 0}
+.menu li.precio span:last-child{color:var(--oro)}
+.menu .nota{margin:30px 0 36px;max-width:460px;color:rgba(237,227,207,.75)}
+.menu .ctas{display:flex;gap:12px}
+.menu .btn.fill{background:var(--crema);color:var(--verde-osc);border-color:var(--crema)}
+.menu figure{overflow:hidden;position:relative}
+.menu figure .bubble{position:absolute;left:48px;top:70px;background:var(--crema);color:var(--verde-osc);padding:16px 20px;font-family:var(--serif);font-size:24px;font-weight:300;text-transform:uppercase;letter-spacing:-.02em;line-height:1;border:1px solid var(--verde)}
+
+/* HORARIO + OPINIONES */
+.info{display:grid;grid-template-columns:1fr 1.6fr;gap:90px;padding:140px 64px}
+.info h2{font-size:84px;margin:18px 0 34px}
+.hor{border-top:1px solid var(--piedra)}
+.hor div{display:flex;justify-content:space-between;padding:16px 0;border-bottom:1px solid var(--piedra)}
+.hor .off{color:var(--nuez)}
+.desay{margin-top:30px;display:flex;gap:18px;align-items:center}
+.desay b{font-family:var(--serif);font-weight:300;font-size:64px;letter-spacing:-.04em;color:var(--verde);line-height:1}
+.score{display:flex;align-items:flex-end;gap:22px;margin:18px 0 34px}
+.score b{font-family:var(--serif);font-weight:300;font-size:120px;line-height:.8;letter-spacing:-.05em}
+.stars{color:var(--oro);font-size:20px;letter-spacing:3px}
+.ops{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--piedra)}
+.op{padding:30px 24px 30px 0;border-bottom:1px solid var(--piedra)}
+.op+.op{padding-left:24px;border-left:1px solid var(--piedra)}
+.op q{display:block;font-family:var(--serif);font-weight:300;font-size:24px;line-height:1.15;letter-spacing:-.02em;margin:14px 0 22px;quotes:"“" "”"}
+.op small{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--nuez)}
+
+/* DONDE */
+.donde{display:grid;grid-template-columns:1.25fr 1fr;border-top:1px solid var(--piedra)}
+.mapa{height:560px;background:var(--lino);position:relative;overflow:hidden}
+.mapa svg{position:absolute;inset:0;width:100%;height:100%}
+.donde .txt{padding:90px 64px}
+.donde h2{font-size:84px;margin:18px 0 30px}
+.dato{padding:16px 0;border-bottom:1px solid var(--piedra)}
+.dato:first-of-type{border-top:1px solid var(--piedra)}
+.dato .cap{display:block;margin-bottom:4px}
+.dato b{font-size:20px;font-weight:500}
+.donde .ctas{display:flex;gap:12px;margin-top:34px}
+
+/* FOOTER */
+footer{background:var(--tinta);color:var(--crema);padding:90px 64px 40px;display:grid;grid-template-columns:260px 1fr auto;gap:60px;align-items:end}
+footer .masc{width:220px;height:220px}
+footer h2{font-size:110px;line-height:.82}
+footer h2 small{display:block;font-family:'Pinyon Script',cursive;text-transform:none;font-size:48px;color:var(--oro);letter-spacing:0;margin-top:10px}
+footer .cols{display:flex;gap:56px;font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:rgba(237,227,207,.8);line-height:2}
+footer .cols a{text-decoration:none}
+footer .legal{grid-column:1/-1;display:flex;justify-content:space-between;border-top:1px solid rgba(237,227,207,.2);padding-top:22px;font-size:12px;color:rgba(237,227,207,.5);text-transform:uppercase;letter-spacing:.06em}
+
+.burger{display:none;width:44px;height:44px;border:1px solid rgba(237,227,207,.7);border-radius:3px;align-items:center;justify-content:center;flex-direction:column;gap:5px;background:none;cursor:pointer}
+.burger i{display:block;width:18px;height:1px;background:var(--crema)}
+.callbar{display:none;position:fixed;left:12px;right:12px;bottom:12px;z-index:9;background:var(--verde);color:var(--crema);border-radius:3px;justify-content:space-between;align-items:center;padding:14px 18px;font-size:13px;text-transform:uppercase;letter-spacing:.05em;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+
+/* ======== MOBILE ======== */
+@media (max-width:600px){
+  nav{padding:18px 20px}
+  .links,nav>.btn{display:none}
+  nav.open .links{display:flex;position:absolute;top:84px;left:12px;right:12px;flex-direction:column;gap:0;background:var(--verde-osc);border-radius:3px;padding:8px 20px}
+  nav.open .links a{padding:14px 0;border-bottom:1px solid rgba(237,227,207,.15)}
+  .badge{width:50px;height:50px}
+  .brand b{font-size:17px}
+  .brand small{font-size:16px}
+  .burger{display:flex}
+  .hero{height:780px}
+  .hero>img{object-position:60% 50%}
+  .hero-content{left:20px;right:20px;bottom:36px}
+  .meta{font-size:11px;margin-bottom:16px}
+  .meta span:last-child{display:none}
+  .hero h1{font-size:54px;line-height:.95}
+  .hero-row{flex-direction:column;align-items:flex-start;gap:24px;margin-top:22px}
+  .hero-row p{font-size:15px}
+  .hero-row .ctas{width:100%}
+  .hero-row .ctas .btn{flex:1;text-align:center;padding:16px 10px}
+  .marquee{font-size:22px;padding:16px 0}
+  .marquee span{margin:0 12px;font-size:15px}
+  .casa{grid-template-columns:1fr;gap:50px;padding:80px 20px}
+  .casa h2{font-size:48px}
+  .casa figure{height:auto}
+  .casa figure>img{height:340px}
+  .casa figcaption{position:static;display:block;margin-top:14px;line-height:1.5}
+  .stamp{display:none}
+  .carta{padding:0 20px 80px}
+  .sec-head{flex-direction:column;align-items:flex-start;gap:16px;padding:10px 0 32px}
+  .sec-head h2{font-size:58px}
+  .platos{grid-template-columns:1fr;gap:40px}
+  .plato .ph{height:300px}
+  .plato h3{font-size:30px}
+  .mas{grid-template-columns:1fr 1fr}
+  .mas div{font-size:19px;padding:16px 0}
+  .mas div:not(:nth-child(4n)){border-right:none}
+  .mas div:nth-child(odd){border-right:1px solid var(--piedra);padding-right:12px;padding-left:0}
+  .mas div:nth-child(even){padding-left:16px}
+  .menu{grid-template-columns:1fr;min-height:0}
+  .menu .txt{padding:80px 20px 60px}
+  .menu h2{font-size:64px}
+  .menu figure{height:420px}
+  .menu figure .bubble{left:20px;top:24px;font-size:18px}
+  .menu .ctas{flex-direction:column}
+  .menu .ctas .btn{text-align:center}
+  .info{grid-template-columns:1fr;gap:70px;padding:80px 20px}
+  .info h2{font-size:52px}
+  .score b{font-size:90px}
+  .ops{grid-template-columns:1fr}
+  .op,.op+.op{padding:24px 0;border-left:none}
+  .op q{font-size:21px}
+  .donde{grid-template-columns:1fr}
+  .mapa{height:300px;order:2}
+  .donde .txt{padding:70px 20px 50px}
+  .donde h2{font-size:52px}
+  .donde .ctas{flex-direction:column}
+  .donde .ctas .btn{text-align:center}
+  footer{grid-template-columns:1fr;padding:60px 20px 90px;gap:34px}
+  footer .masc{width:130px;height:130px}
+  footer h2{font-size:58px}
+  footer h2 small{font-size:34px}
+  footer .cols{flex-direction:column;gap:18px}
+  footer .legal{flex-direction:column;gap:6px}
+  .callbar{display:flex}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="logo" viewBox="0 0 100 100">
+    <circle cx="50" cy="50" r="49" fill="#EDE3CF"/>
+    <circle cx="50" cy="50" r="43" fill="none" stroke="#2F4A35" stroke-width="1.5"/>
+    <circle cx="50" cy="50" r="39" fill="none" stroke="#C9973E" stroke-width=".8" stroke-dasharray="2 2.4"/>
+    <text x="50" y="63" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="40" font-style="italic" fill="#2F4A35">R</text>
+    <text x="50" y="28" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="7.5" letter-spacing="2" fill="#2F4A35">BAR</text>
+    <text x="50" y="80" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="6.5" letter-spacing="1.6" fill="#7D7356">DESDE 1987</text>
+  </symbol>
+</svg>
+
+<header class="hero" id="inicio">
+  <img src="img/barra.jpg" alt="Barra del Bar Ribera" fetchpriority="high">
+  <nav id="nav">
+    <a class="brand" href="#inicio">
+      <svg class="badge"><use href="#logo"/></svg>
+      <span><b>Bar Ribera</b><small>Tapas · Brasa · Menú</small></span>
+    </a>
+    <div class="links"><a href="#casa">La casa</a><a href="#carta">Carta</a><a href="#menu">Menú del día</a><a href="#opiniones">Opiniones</a><a href="#donde">Dónde estamos</a></div>
+    <a class="btn" href="#donde" style="padding:14px 20px">☏ Reservar mesa</a>
+    <button class="burger" aria-label="Menú" onclick="document.getElementById('nav').classList.toggle('open')"><i></i><i></i><i></i></button>
+  </nav>
+  <div class="hero-content">
+    <div class="meta"><span>Plaza del Mercado, 7</span><span>Lunes a sábado · 7:00 – 23:00</span></div>
+    <h1>Tapas de siempre y <em>brasa</em> de leña</h1>
+    <div class="hero-row">
+      <p>Desayunos, tapas para compartir, carnes a la brasa y menú del día en un bar de barrio con cocina de verdad.</p>
+      <div class="ctas"><a class="btn fill" href="#carta">Ver la carta</a><a class="btn" href="#donde">Cómo llegar</a></div>
+    </div>
+  </div>
+</header>
+
+<div class="greca dark"></div>
+<div class="marquee" aria-hidden="true"><div class="track">Bravas<span>✦</span>Albóndigas<span>✦</span>Arroz del día<span>✦</span>Entrecot<span>✦</span>Croquetas<span>✦</span>Embutidos<span>✦</span>Bocadillos<span>✦</span>Pulpo<span>✦</span>Bravas<span>✦</span>Albóndigas<span>✦</span>Arroz del día<span>✦</span>Entrecot<span>✦</span>Croquetas<span>✦</span>Embutidos<span>✦</span>Bocadillos<span>✦</span>Pulpo<span>✦</span></div></div>
+
+<section class="casa" id="casa">
+  <div>
+    <span class="cap">La casa</span>
+    <h2>Cocina de mercado, sin prisas</h2>
+    <p>En el Bar Ribera se viene a comer bien. Por la mañana, cafés y bocadillos recién hechos; al mediodía, el menú del día; y por la noche, tapas y brasa para compartir.</p>
+    <p>Compramos cada mañana en el mercado de enfrente, así que la carta cambia con la temporada.</p>
+    <div class="firma">La familia Ribera</div>
+  </div>
+  <figure>
+    <img src="img/cocina.jpg" alt="Cocinero preparando verduras" loading="lazy">
+    <span class="stamp"><img src="img/cafe.jpg" alt="" loading="lazy"></span>
+    <figcaption>Producto del mercado, preparado cada día</figcaption>
+  </figure>
+</section>
+
+<section class="carta" id="carta">
+  <div class="rule"></div>
+  <div class="sec-head">
+    <div><span class="cap">La carta</span><h2>De la cocina<br>a la mesa</h2></div>
+    <p>Platos de siempre, hechos cada día. Pregunta en barra por las sugerencias de hoy.</p>
+  </div>
+  <div class="platos">
+    <article class="plato">
+      <div class="ph"><img src="img/arroz.jpg" alt="Arroz de marisco" loading="lazy"></div>
+      <div class="row"><h3>Arroz del día</h3><span class="tag">Jueves y domingo</span></div>
+      <p>De marisco o de verduras, en paella para dos. Mejor si lo encargas.</p>
+    </article>
+    <article class="plato">
+      <div class="ph"><img src="img/albondigas.jpg" alt="Albóndigas caseras" loading="lazy"></div>
+      <div class="row"><h3>Albóndigas</h3><span class="tag">El favorito</span></div>
+      <p>Caseras, de ternera y cerdo, con su salsa y un buen trozo de pan.</p>
+    </article>
+    <article class="plato">
+      <div class="ph"><img src="img/entrecot.jpg" alt="Entrecot a la brasa con patatas" loading="lazy"></div>
+      <div class="row"><h3>Entrecot</h3><span class="tag">A la brasa</span></div>
+      <p>Entrecot de vaca a la brasa de leña con patatas fritas caseras.</p>
+    </article>
+  </div>
+  <div class="mas"><div>Patatas bravas</div><div>Croquetas</div><div>Pulpo a la gallega</div><div>Bocadillos</div><div>Tabla de embutidos</div><div>Calamares</div><div>Ensaladilla</div><div>Postres caseros</div></div>
+</section>
+
+<div class="greca"></div>
+<section class="menu" id="menu">
+  <div class="txt">
+    <span class="cap">Lunes a viernes · Mediodía</span>
+    <h2>Menú<br>del día</h2>
+    <ul>
+      <li><span>Primer plato</span><span>a elegir entre 4</span></li>
+      <li><span>Segundo plato</span><span>a elegir entre 4</span></li>
+      <li><span>Postre o café</span><span>casero</span></li>
+      <li><span>Pan y bebida</span><span>incluidos</span></li>
+      <li class="precio"><span>Todo por</span><span>14,50 €</span></li>
+    </ul>
+    <p class="nota">Cambia cada día según el mercado. Llámanos y te contamos qué hay hoy, o resérvate mesa.</p>
+    <div class="ctas"><a class="btn fill" href="#donde">Reservar mesa</a><a class="btn" href="#carta">Ver la carta</a></div>
+  </div>
+  <figure>
+    <img src="img/tabla.jpg" alt="Tabla de embutidos y quesos" loading="lazy">
+    <span class="bubble">¡Hoy hay croquetas!</span>
+  </figure>
+</section>
+
+<section class="info" id="opiniones">
+  <div>
+    <span class="cap">Horario</span>
+    <h2>Abrimos<br>temprano</h2>
+    <div class="hor">
+      <div><span>Lunes a jueves</span><span>7:00 – 23:00</span></div>
+      <div><span>Viernes</span><span>7:00 – 00:30</span></div>
+      <div><span>Sábado</span><span>9:00 – 00:30</span></div>
+      <div class="off"><span>Domingo</span><span>Cerrado</span></div>
+    </div>
+    <div class="desay"><b>7:00</b><span class="cap" style="max-width:180px">Primeros cafés y bocadillos del barrio</span></div>
+  </div>
+  <div>
+    <span class="cap">Lo que dicen nuestros clientes</span>
+    <div class="score"><b>4,7</b><div><div class="stars">★★★★★</div><span class="cap">Valoración media</span></div></div>
+    <div class="ops">
+      <div class="op"><div class="stars">★★★★★</div><q>El menú del día es de los mejores del barrio. Raciones generosas y muy buen trato.</q><small>Marta G.</small></div>
+      <div class="op"><div class="stars">★★★★★</div><q>Las albóndigas y las bravas, imprescindibles. Volveremos seguro.</q><small>Javier R.</small></div>
+      <div class="op"><div class="stars">★★★★★</div><q>El entrecot a la brasa, espectacular. Servicio rápido y amable.</q><small>Laura P.</small></div>
+    </div>
+  </div>
+</section>
+
+<section class="donde" id="donde">
+  <div class="mapa" aria-hidden="true">
+    <svg viewBox="0 0 800 560" preserveAspectRatio="xMidYMid slice">
+      <rect width="800" height="560" fill="#E0D3B8"/>
+      <g stroke="#EDE3CF" stroke-width="22" fill="none" stroke-linecap="square">
+        <path d="M-20 150 L820 200"/><path d="M-20 380 L820 410"/><path d="M160 -20 L140 580"/><path d="M500 -20 L470 580"/><path d="M700 -20 L730 580"/>
+      </g>
+      <g stroke="#EDE3CF" stroke-width="10" fill="none"><path d="M-20 270 L820 300"/><path d="M320 -20 L300 580"/><path d="M600 -20 L590 580"/></g>
+      <rect x="330" y="200" width="150" height="80" fill="#C9D1B4"/>
+      <text x="345" y="246" font-family="DM Sans" font-size="12" fill="#5E6B4E" letter-spacing="1">MERCADO</text>
+      <text x="40" y="138" font-family="DM Sans" font-size="12" fill="#7D7356" letter-spacing="1.5" transform="rotate(3.4 40 138)">PLAZA DEL MERCADO</text>
+      <circle cx="250" cy="240" r="70" fill="#2F4A35" opacity=".13"/>
+      <circle cx="250" cy="240" r="14" fill="#2F4A35"/>
+      <circle cx="250" cy="240" r="5" fill="#EDE3CF"/>
+      <rect x="276" y="252" width="150" height="44" fill="#2F4A35"/>
+      <text x="292" y="280" font-family="Fraunces" font-size="18" fill="#EDE3CF">BAR RIBERA</text>
+    </svg>
+  </div>
+  <div class="txt">
+    <span class="cap">Dónde estamos</span>
+    <h2>Ven a<br>vernos</h2>
+    <div class="dato"><span class="cap">Dirección</span><b>Plaza del Mercado, 7</b></div>
+    <div class="dato"><span class="cap">Reservas</span><b>Por teléfono o WhatsApp</b></div>
+    <div class="ctas"><a class="btn fill" href="#donde">Reservar mesa</a><a class="btn" href="#donde">Cómo llegar</a></div>
+  </div>
+</section>
+
+<div class="greca"></div>
+<footer>
+  <svg class="masc"><use href="#logo"/></svg>
+  <h2>Bar<br>Ribera<small>Tapas · Brasa · Menú</small></h2>
+  <div class="cols">
+    <div><a href="#casa">La casa</a><br><a href="#carta">Carta</a><br><a href="#menu">Menú del día</a></div>
+    <div>Lun – Sáb<br>Desde las 7:00<br>Plaza del Mercado, 7</div>
+  </div>
+  <div class="legal"><span>Proyecto de muestra · Negocio y datos ficticios</span><span>Fotos: Unsplash</span></div>
+</footer>
+
+<a class="callbar" href="#donde"><span>☏ Reservar mesa</span><span>Llamar →</span></a>
+<script>
+document.querySelectorAll('#nav .links a').forEach(a=>a.addEventListener('click',()=>document.getElementById('nav').classList.remove('open')));
+</script>
+</body>
+</html>

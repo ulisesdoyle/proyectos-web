@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Rimazo — rima en 10 segundos</title>
+  <meta name="description" content="Juego de rimas: te damos una palabra y tienes 10 segundos para escribir otra que rime. 7 niveles y reto diario." />
+  <meta name="theme-color" content="#0b0b0d" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Unbounded:wght@600;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="ghost" id="ghost" aria-hidden="true"></div>
+  <div class="flash" id="flash" aria-hidden="true"></div>
+  <div class="spot" id="spot" aria-live="polite" hidden></div>
+
+  <main class="app">
+    <!-- HOME -->
+    <section id="home" class="screen active">
+      <header class="top">
+        <button id="who" class="tag who">Juego de rimas</button>
+        <button id="mute" class="icon-btn" aria-label="Activar o quitar sonido"></button>
+      </header>
+
+      <div class="hero">
+        <h1 class="logo" aria-label="Rimazo">rima<span>zo</span></h1>
+        <p class="tagline">Te doy una palabra.<br />Tienes <b>10 segundos</b> para rimarla.</p>
+        <div class="cta">
+          <button id="play" class="btn primary">Jugar</button>
+          <button id="daily" class="btn ghost-btn">Reto diario</button>
+        </div>
+        <button id="board" class="link-btn">🏆 Clasificación</button>
+        <p id="dictStatus" class="muted small">Cargando diccionario…</p>
+      </div>
+
+      <ol id="levels" class="levels"></ol>
+
+      <div class="ad-slot" data-slot="home" aria-label="Publicidad"></div>
+
+      <footer class="foot muted small">
+        <p>7 niveles · 3 rondas cada uno · sin registro</p>
+        <nav class="foot-links">
+          <a href="/como-jugar/">Cómo jugar</a> · <a href="/privacidad/">Privacidad</a><span class="cookie-link" hidden> · <a href="#" data-cookies>Cookies</a></span>
+        </nav>
+        <p>Hecho por Ulises Doyle</p>
+      </footer>
+    </section>
+
+    <!-- GAME -->
+    <section id="game" class="screen">
+      <header class="hud">
+        <button id="quit" class="icon-btn" aria-label="Salir al menú">✕</button>
+        <div class="hud-level"><span id="hudLevel">Nivel 1</span><small id="hudName">Calentando</small></div>
+        <div id="dots" class="dots"></div>
+        <div class="hud-right"><span id="lives" class="lives"></span><span id="score" class="score">0</span></div>
+      </header>
+
+      <div class="stage" id="stage">
+        <div id="trail" class="trail"></div>
+        <div id="word" class="word" aria-live="polite"></div>
+        <div class="timer" id="timer"><i id="bar"></i></div>
+        <div id="rules" class="rules"></div>
+        <div class="answer-wrap" id="answerWrap">
+          <div id="mirror" class="mirror" aria-hidden="true"></div>
+          <input id="answer" type="text" inputmode="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-label="Tu rima" />
+          <div id="pop" class="pop"></div>
+        </div>
+        <p id="feedback" class="feedback"></p>
+      </div>
+    </section>
+  </main>
+
+  <div id="modal" class="modal" hidden>
+    <div class="card" id="card" role="dialog" aria-modal="true"></div>
+  </div>
+
+  <script src="core.js"></script>
+  <script src="game.js"></script>
+  <script src="ads.js"></script>
+</body>
+</html>

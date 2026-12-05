@@ -1,0 +1,20 @@
+[build]
+  publish = "public"
+  command = ""
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+
+# Todo el que entre por la dirección antigua acaba en el dominio propio.
+[[redirects]]
+  from = "https://rimazo.netlify.app/*"
+  to = "https://rimazo.es/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "http://rimazo.netlify.app/*"
+  to = "https://rimazo.es/:splat"
+  status = 301
+  force = true

@@ -1,0 +1,16 @@
+# Dependencias y builds
+node_modules/
+out/
+dist/
+
+# Netlify local
+.netlify/
+
+# Sistema
+.DS_Store
+
+# Notas internas y configuración local
+NOTAS.md
+gig-fiverr-landing-pages.md
+.claude/
+.env*

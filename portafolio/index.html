@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Portafolio · Desarrollo web</title>
+<meta name="description" content="Portafolio de desarrollo web full stack: landing pages y webs rápidas, modernas y responsive.">
+<meta name="theme-color" content="#0b0b1a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0b0b1a;
+    --text: #f5f5fb;
+    --text-2: rgba(245, 245, 251, .72);
+    --text-3: rgba(245, 245, 251, .5);
+
+    /* Liquid glass */
+    --glass: rgba(255, 255, 255, .07);
+    --glass-strong: rgba(255, 255, 255, .12);
+    --glass-border: rgba(255, 255, 255, .18);
+    --glass-blur: blur(22px) saturate(180%);
+    --glass-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, .35),
+      inset 0 -1px 0 rgba(255, 255, 255, .06),
+      inset 0 0 24px rgba(255, 255, 255, .04),
+      0 20px 50px rgba(0, 0, 0, .35);
+
+    --accent: #7c8cff;
+    --accent-2: #ff7ad9;
+    --accent-3: #4fe3c1;
+    --grad: linear-gradient(120deg, #7c8cff 0%, #ff7ad9 55%, #ffb36b 100%);
+
+    --r-xl: 32px;
+    --r-lg: 24px;
+    --r-md: 16px;
+    --max: 1160px;
+    --font: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font);
+    font-size: 17px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+  a { color: inherit; text-decoration: none; }
+  img { display: block; max-width: 100%; }
+
+  /* ---------- Animated background (what the glass refracts) ---------- */
+  .bg { position: fixed; inset: 0; z-index: -1; overflow: hidden; }
+  .blob {
+    position: absolute; border-radius: 50%; filter: blur(70px); opacity: .75;
+    animation: drift 22s ease-in-out infinite alternate;
+  }
+  .b1 { width: 520px; height: 520px; background: #4d5bff; top: -140px; left: -120px; }
+  .b2 { width: 460px; height: 460px; background: #ff4fc3; top: 30%; right: -160px; animation-duration: 26s; }
+  .b3 { width: 420px; height: 420px; background: #19c9a0; bottom: -160px; left: 20%; animation-duration: 30s; }
+  .b4 { width: 300px; height: 300px; background: #ff9a3d; top: 55%; left: -100px; animation-duration: 24s; opacity: .5; }
+  @keyframes drift {
+    0% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(80px, 60px) scale(1.12); }
+    100% { transform: translate(-40px, 120px) scale(.95); }
+  }
+  .grain {
+    position: absolute; inset: 0; opacity: .06; mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* ---------- Glass primitive ---------- */
+  .glass {
+    position: relative;
+    background: linear-gradient(135deg, rgba(255,255,255,.14), rgba(255,255,255,.04) 45%, rgba(255,255,255,.08));
+    -webkit-backdrop-filter: var(--glass-blur);
+    backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow);
+  }
+  /* specular highlight along the top edge */
+  .glass::before {
+    content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+    background: radial-gradient(120% 60% at 20% 0%, rgba(255,255,255,.22), transparent 55%);
+    mix-blend-mode: screen;
+  }
+
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 20px; }
+  section { padding: 110px 0 20px; }
+  .section-head { margin-bottom: 40px; }
+  .kicker {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--text-2);
+    padding: 7px 14px; border-radius: 999px;
+  }
+  .kicker i { width: 7px; height: 7px; border-radius: 50%; background: var(--accent-3); box-shadow: 0 0 12px var(--accent-3); }
+  h2 { font-size: clamp(32px, 4.6vw, 52px); line-height: 1.08; letter-spacing: -.02em; margin-top: 16px; font-weight: 800; }
+  .grad { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+  /* ---------- Nav ---------- */
+  .nav {
+    position: fixed; top: 16px; left: 50%; transform: translateX(-50%); z-index: 50;
+    display: flex; align-items: center; gap: 6px;
+    padding: 6px; border-radius: 999px; width: max-content; max-width: calc(100% - 24px);
+  }
+  .nav a {
+    position: relative; z-index: 1;
+    padding: 9px 16px; border-radius: 999px; font-size: 15px; font-weight: 600; color: var(--text-2);
+    transition: color .2s ease, background .2s ease;
+  }
+  .nav a:hover { color: var(--text); background: rgba(255,255,255,.08); }
+  .nav a.cta { background: rgba(255,255,255,.92); color: #11111f; }
+  .nav a.cta:hover { background: #fff; }
+
+  /* ---------- Buttons ---------- */
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 15px 24px; border-radius: 999px; font-weight: 700; font-size: 16px;
+    transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+  }
+  .btn svg { width: 18px; height: 18px; }
+  .btn-solid { background: #fff; color: #11111f; box-shadow: 0 10px 30px rgba(124,140,255,.35); }
+  .btn-solid:hover { transform: translateY(-2px); box-shadow: 0 14px 40px rgba(255,122,217,.4); }
+  .btn-glass { color: var(--text); }
+  .btn-glass:hover { transform: translateY(-2px); background: linear-gradient(135deg, rgba(255,255,255,.2), rgba(255,255,255,.08)); }
+
+  /* ---------- Hero ---------- */
+  .hero { padding-top: 130px; }
+  .hero-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 48px; align-items: center; }
+  .status {
+    display: inline-flex; align-items: center; gap: 10px; padding: 8px 16px 8px 12px; border-radius: 999px;
+    font-size: 14px; font-weight: 600; color: var(--text-2);
+  }
+  .status i { width: 9px; height: 9px; border-radius: 50%; background: #3ee07f; box-shadow: 0 0 0 4px rgba(62,224,127,.2); animation: pulse 2s infinite; }
+  @keyframes pulse { 50% { box-shadow: 0 0 0 8px rgba(62,224,127,0); } }
+  .hero h1 { font-size: clamp(44px, 7vw, 84px); line-height: 1; letter-spacing: -.035em; font-weight: 800; margin: 22px 0 6px; }
+  .hero .role { font-size: clamp(22px, 2.6vw, 30px); font-weight: 700; letter-spacing: -.01em; }
+  .hero p.lead { font-size: 19px; color: var(--text-2); max-width: 520px; margin: 20px 0 32px; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+  .portrait { position: relative; padding: 14px; border-radius: var(--r-xl); max-width: 440px; margin-left: auto; }
+  .portrait-img {
+    position: relative; border-radius: calc(var(--r-xl) - 10px); overflow: hidden; aspect-ratio: 4 / 5;
+    background: #eee;
+  }
+  .portrait-img img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; transform: scale(1.35); transform-origin: 50% 35%; }
+  .chip {
+    position: absolute; display: flex; align-items: center; gap: 10px;
+    padding: 10px 14px; border-radius: var(--r-md); font-size: 14px; font-weight: 700; white-space: nowrap;
+    animation: bob 6s ease-in-out infinite;
+    background: linear-gradient(135deg, rgba(20,20,45,.72), rgba(20,20,45,.5));
+  }
+  .chip small { display: block; font-size: 12px; font-weight: 500; color: var(--text-2); }
+  .chip .dot { width: 36px; height: 36px; border-radius: 12px; display: grid; place-items: center; font-size: 18px; }
+  .chip-1 { left: -34px; bottom: 70px; }
+  .chip-2 { right: -26px; top: 46px; animation-delay: -3s; }
+  .chip-1 .dot { background: linear-gradient(135deg, #7c8cff, #ff7ad9); }
+  .chip-2 .dot { background: linear-gradient(135deg, #4fe3c1, #7c8cff); }
+  @keyframes bob { 50% { transform: translateY(-8px); } }
+
+  /* ---------- Projects ---------- */
+  .projects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 24px; }
+  .project {
+    border-radius: var(--r-lg); padding: 12px; display: flex; flex-direction: column;
+    transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s ease;
+  }
+  .project:hover { transform: translateY(-6px); }
+  .preview {
+    position: relative; border-radius: calc(var(--r-lg) - 8px); overflow: hidden; aspect-ratio: 16 / 10;
+    background: rgba(0,0,0,.3);
+  }
+  .preview img { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform .6s ease; }
+  .preview iframe {
+    position: absolute; top: 0; left: 0; border: 0; pointer-events: none;
+    width: 1280px; height: 800px; transform-origin: 0 0;
+  }
+  .project:hover .preview img { transform: scale(1.04); }
+  .preview .open {
+    position: absolute; right: 12px; bottom: 12px; z-index: 2;
+    width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center;
+    opacity: 0; transform: translateY(6px); transition: opacity .25s ease, transform .25s ease;
+  }
+  .preview .open svg { width: 18px; height: 18px; }
+  .project:hover .preview .open, .project:focus-within .preview .open { opacity: 1; transform: none; }
+  .project-body { padding: 18px 10px 8px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+  .project-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .project h3 { font-size: 22px; letter-spacing: -.01em; }
+  .pill { font-size: 12px; font-weight: 700; padding: 5px 10px; border-radius: 999px; color: var(--text-2); background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.12); white-space: nowrap; }
+  .project p { color: var(--text-2); font-size: 15.5px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 8px; }
+  .tags span { font-size: 12.5px; font-weight: 600; color: var(--text-3); }
+  .tags span + span::before { content: "·"; margin-right: 6px; }
+  .empty { padding: 40px; border-radius: var(--r-lg); text-align: center; color: var(--text-2); }
+
+  /* ---------- Services ---------- */
+  .services { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .service { border-radius: var(--r-lg); padding: 30px 26px; }
+  .service .ico {
+    width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; margin-bottom: 20px;
+    background: linear-gradient(135deg, rgba(255,255,255,.25), rgba(255,255,255,.05));
+    border: 1px solid rgba(255,255,255,.2);
+  }
+  .service .ico svg { width: 24px; height: 24px; }
+  .service h3 { font-size: 21px; margin-bottom: 8px; }
+  .service p { color: var(--text-2); font-size: 15.5px; }
+
+  .stack { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+  .stack span { padding: 9px 16px; border-radius: 999px; font-size: 14px; font-weight: 600; }
+
+  /* ---------- Contact ---------- */
+  .contact { border-radius: var(--r-xl); padding: 64px 40px; text-align: center; overflow: hidden; }
+  .contact h2 { margin: 16px auto 14px; max-width: 700px; }
+  .contact p { color: var(--text-2); font-size: 19px; max-width: 520px; margin: 0 auto 32px; }
+  footer { padding: 50px 0 40px; text-align: center; color: var(--text-3); font-size: 14px; }
+
+  /* ---------- Reveal on scroll ---------- */
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.8,.2,1); }
+  .reveal.in { opacity: 1; transform: none; }
+
+  /* No backdrop-filter support: make glass more opaque so text stays readable */
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .glass { background: rgba(30, 30, 55, .88); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .blob, .chip, .status i { animation: none; }
+    .reveal { opacity: 1; transform: none; transition: none; }
+    html { scroll-behavior: auto; }
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 900px) {
+    .hero-grid { grid-template-columns: 1fr; gap: 40px; }
+    .portrait { margin: 0 auto; max-width: 380px; }
+    .services { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 600px) {
+    body { font-size: 16px; }
+    .wrap { padding: 0 16px; }
+    section { padding-top: 80px; }
+    .hero { padding-top: 104px; }
+    .nav a { padding: 8px 11px; font-size: 14px; }
+    .nav .hide-sm { display: none; }
+    .projects-grid { grid-template-columns: 1fr; }
+    .chip-1 { left: -8px; bottom: 40px; }
+    .chip-2 { right: -8px; top: 24px; }
+    .contact { padding: 48px 22px; }
+    .blob { filter: blur(60px); }
+    .b1 { width: 340px; height: 340px; }
+    .b2, .b3 { width: 300px; height: 300px; }
+  }
+</style>
+</head>
+<body>
+  <div class="bg" aria-hidden="true">
+    <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="blob b4"></div>
+    <div class="grain"></div>
+  </div>
+
+  <nav class="nav glass" aria-label="Principal">
+    <a href="#inicio">Inicio</a>
+    <a href="#proyectos">Proyectos</a>
+    <a href="#servicios" class="hide-sm">Servicios</a>
+    <a href="#" class="cta js-fiverr" target="_blank" rel="noopener">Contrátame</a>
+  </nav>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="wrap hero-grid">
+        <div class="reveal">
+          <span class="status glass"><i></i> Disponible para nuevos proyectos</span>
+          <h1 class="js-name">Ulises Doyle</h1>
+          <div class="role grad js-title">Desarrollador web full stack</div>
+          <p class="lead js-phrase"></p>
+          <div class="hero-actions">
+            <a href="#proyectos" class="btn btn-solid">Ver proyectos
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+            </a>
+            <a href="#" class="btn btn-glass glass js-fiverr" target="_blank" rel="noopener">Contrátame en Fiverr
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="portrait glass reveal">
+          <div class="portrait-img">
+            <img src="foto.webp" alt="Foto de perfil" class="js-photo" width="1448" height="1086">
+          </div>
+          <div class="chip chip-1 glass"><span class="dot">🎓</span><span>Máster<small>en desarrollo web</small></span></div>
+          <div class="chip chip-2 glass"><span class="dot">⚡</span><span>Full stack<small>front-end y back-end</small></span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="proyectos">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="kicker glass"><i></i> Proyectos</span>
+          <h2>Webs que he <span class="grad">creado</span></h2>
+        </div>
+        <div class="projects-grid" id="projects"></div>
+      </div>
+    </section>
+
+    <section id="servicios">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="kicker glass"><i></i> Servicios</span>
+          <h2>Lo que puedo <span class="grad">hacer por ti</span></h2>
+        </div>
+        <div class="services">
+          <article class="service glass reveal">
+            <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M8 14h8"/></svg></div>
+            <h3>Landing pages</h3>
+            <p>Páginas pensadas para convertir visitas en clientes: rápidas, claras y con formulario o WhatsApp.</p>
+          </article>
+          <article class="service glass reveal">
+            <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 4l9 6.5V20H3z"/><path d="M9 20v-6h6v6"/></svg></div>
+            <h3>Webs para negocios</h3>
+            <p>Webs de varias páginas a medida de tu marca, con SEO básico y listas para publicar.</p>
+          </article>
+          <article class="service glass reveal">
+            <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></div>
+            <h3>Back-end y APIs</h3>
+            <p>La parte que no se ve: servidores, bases de datos, formularios y conexiones con otros servicios.</p>
+          </article>
+        </div>
+        <div class="stack reveal">
+          <span class="glass">HTML</span><span class="glass">CSS</span><span class="glass">JavaScript</span>
+          <span class="glass">Responsive</span><span class="glass">Back-end</span><span class="glass">APIs</span>
+          <span class="glass">SEO</span><span class="glass">Netlify</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="contacto">
+      <div class="wrap">
+        <div class="contact glass reveal">
+          <span class="kicker glass"><i></i> Contacto</span>
+          <h2>¿Tienes un proyecto en <span class="grad">mente</span>?</h2>
+          <p>Cuéntamelo en Fiverr y te digo cómo lo haría, cuánto tardaría y qué paquete te conviene.</p>
+          <a href="#" class="btn btn-solid js-fiverr" target="_blank" rel="noopener">Escríbeme en Fiverr
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">© <span id="year"></span> <span class="js-name">Ulises Doyle</span> · Desarrollo web</div>
+  </footer>
+
+  <script src="proyectos.js"></script>
+  <script>
+    const P = window.PERFIL || {};
+    const LIST = window.PROYECTOS || [];
+
+    // Profile data
+    document.querySelectorAll('.js-name').forEach(el => { if (P.nombre) el.textContent = P.nombre; });
+    document.querySelectorAll('.js-title').forEach(el => { if (P.titulo) el.textContent = P.titulo; });
+    document.querySelectorAll('.js-phrase').forEach(el => { el.textContent = P.frase || ''; });
+    document.querySelectorAll('.js-fiverr').forEach(el => { if (P.fiverr) el.href = P.fiverr; });
+    if (P.nombre) {
+      document.title = P.nombre + ' · ' + (P.titulo || 'Desarrollo web');
+      document.querySelector('.js-photo').alt = 'Foto de ' + P.nombre;
+    }
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Projects
+    const grid = document.getElementById('projects');
+    const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>';
+
+    if (!LIST.length) {
+      grid.innerHTML = '<div class="empty glass">Pronto habrá proyectos aquí.</div>';
+    } else {
+      grid.innerHTML = LIST.map(p => {
+        const media = p.imagen
+          ? `<img src="${esc(p.imagen)}" alt="Vista de ${esc(p.titulo)}" loading="lazy">`
+          : `<iframe data-src="${esc(p.url)}" title="Vista previa de ${esc(p.titulo)}" loading="lazy" tabindex="-1" aria-hidden="true"></iframe>`;
+        const tag = p.muestra ? 'Proyecto de muestra' : (p.tipo || '');
+        return `
+          <a class="project glass reveal" href="${esc(p.url)}" target="_blank" rel="noopener">
+            <div class="preview">${media}<span class="open glass">${arrow}</span></div>
+            <div class="project-body">
+              <div class="project-top"><h3>${esc(p.titulo)}</h3>${tag ? `<span class="pill">${esc(tag)}</span>` : ''}</div>
+              <p>${esc(p.descripcion)}</p>
+              <div class="tags">${(p.tecnologias || []).map(t => `<span>${esc(t)}</span>`).join('')}</div>
+            </div>
+          </a>`;
+      }).join('');
+    }
+
+    // Scale live iframe previews to fit their card
+    const fit = () => document.querySelectorAll('.preview iframe').forEach(f => {
+      f.style.transform = `scale(${f.parentElement.clientWidth / 1280})`;
+    });
+    fit(); addEventListener('resize', fit);
+
+    // Lazy-load iframes and reveal on scroll
+    const io = new IntersectionObserver(entries => entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('in');
+      const f = e.target.querySelector('iframe[data-src]');
+      if (f) { f.src = f.dataset.src; f.removeAttribute('data-src'); }
+      io.unobserve(e.target);
+    }), { threshold: .12 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  </script>
+</body>
+</html>

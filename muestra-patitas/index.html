@@ -1,0 +1,723 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Patitas · Paseos y guardería para perros</title>
+<meta name="description" content="Paseos en grupo, paseos individuales y guardería de día para tu perro, con fotos y GPS en directo. Primer paseo de prueba gratis.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --canvas: #f3f0ff;
+    --canvas-soft: #faf8ff;
+    --white: #ffffff;
+    --divider: #e2dcf7;
+    --muted: #6b6880;
+    --ink: #2b2160;
+    --night: #17113a;
+    --night-2: #241a55;
+    --on-night: #b7aee8;
+    --sun: #ffb020;
+    --berry: #ff5e8a;
+    --cta: linear-gradient(135deg, #ff5e8a 0%, #ffb347 100%);
+    --mint: #3cc9a7;
+    --sky: #5aa9ff;
+
+    --font-display: 'Fredoka', 'Arial Rounded MT Bold', system-ui, sans-serif;
+    --font-body: 'Nunito', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+    --r-hero: 28px;
+    --r-card: 16px;
+    --r-btn: 12px;
+    --shadow-soft: 0 10px 40px rgba(43, 33, 96, 0.07);
+    --shadow-lift: 0 14px 34px rgba(43, 33, 96, 0.14);
+
+    --max: 1140px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--canvas);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 18px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  img, svg { display: block; max-width: 100%; }
+  a { color: inherit; text-decoration: none; }
+  h1, h2, h3 { font-family: var(--font-display); font-weight: 600; line-height: 1.12; }
+
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 20px; }
+  section { padding: 90px 0; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-weight: 700; font-size: 14px; letter-spacing: .06em; text-transform: uppercase;
+    color: var(--berry);
+  }
+  .section-head { text-align: center; max-width: 700px; margin: 0 auto 56px; }
+  .section-head h2 { font-size: clamp(32px, 4.4vw, 46px); margin: 10px 0 14px; }
+  .section-head p { font-size: 20px; color: var(--muted); }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    font-family: var(--font-body); font-weight: 700; font-size: 17px;
+    padding: 14px 24px; border-radius: var(--r-btn); border: 0; cursor: pointer;
+    transition: transform .2s ease, box-shadow .2s ease;
+  }
+  .btn-cta { background: var(--cta); color: #fff; box-shadow: 0 8px 24px rgba(255, 94, 138, .35); }
+  .btn-cta:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(255, 94, 138, .45); }
+  .btn-ghost { background: transparent; color: #fff; border: 1.5px solid rgba(255,255,255,.55); }
+  .btn-ghost:hover { border-color: #fff; background: rgba(255,255,255,.06); }
+  .btn-lg { font-size: 20px; padding: 18px 30px; }
+  .btn svg { width: 20px; height: 20px; }
+
+  /* Hero */
+  .hero-shell { padding: 20px 0 0; }
+  .hero {
+    position: relative; overflow: hidden;
+    background:
+      radial-gradient(circle at 85% 20%, rgba(90, 169, 255, .18), transparent 45%),
+      radial-gradient(circle at 10% 110%, rgba(255, 94, 138, .22), transparent 45%),
+      var(--night);
+    border-radius: var(--r-hero);
+    color: #fff;
+    padding: 22px 28px 70px;
+  }
+  .nav {
+    display: flex; align-items: center; justify-content: space-between; gap: 20px;
+    background: rgba(255,255,255,.06);
+    border: 1px solid rgba(255,255,255,.08);
+    border-radius: 18px;
+    padding: 10px 12px 10px 18px;
+  }
+  .logo { display: flex; align-items: center; gap: 10px; font-family: var(--font-display); font-weight: 700; font-size: 26px; }
+  .logo-mark { width: 38px; height: 38px; }
+  .nav-links { display: flex; gap: 28px; font-size: 16px; color: rgba(255,255,255,.85); }
+  .nav-links a:hover { color: #fff; }
+  .nav-actions { display: flex; gap: 10px; }
+  .nav-actions .btn { font-size: 15px; padding: 10px 16px; }
+
+  .hero-grid {
+    display: grid; grid-template-columns: 1.05fr .95fr; gap: 30px; align-items: center;
+    padding: 60px 18px 0;
+  }
+  .badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.12);
+    padding: 7px 14px; border-radius: 999px; font-size: 15px; color: var(--on-night);
+  }
+  .badge b { color: var(--sun); }
+  .hero h1 { font-size: clamp(40px, 5.4vw, 62px); margin: 22px 0 20px; }
+  .hero h1 em { font-style: normal; background: var(--cta); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hero-copy p { font-size: 20px; color: var(--on-night); max-width: 520px; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 34px; }
+  .reassure { display: flex; align-items: center; gap: 8px; margin-top: 16px; font-size: 15px; color: var(--on-night); }
+  .reassure svg { width: 18px; height: 18px; color: var(--mint); flex-shrink: 0; }
+  .hero-art { position: relative; }
+  .hero-art svg { width: 100%; height: auto; }
+  .float { animation: float 5s ease-in-out infinite; transform-origin: center; }
+  @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+  .tail { animation: wag .6s ease-in-out infinite alternate; transform-origin: 282px 300px; }
+  @keyframes wag { from { transform: rotate(-8deg); } to { transform: rotate(10deg); } }
+  @media (prefers-reduced-motion: reduce) { .float, .tail { animation: none; } }
+
+  /* Trust rail */
+  .rail { padding: 34px 0 0; }
+  .rail p { text-align: center; font-size: 15px; color: var(--muted); margin-bottom: 18px; }
+  .rail-list {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 18px 46px;
+    font-family: var(--font-display); font-weight: 600; font-size: 22px; color: #a39fc0;
+  }
+  .rail-list span { display: inline-flex; align-items: center; gap: 8px; }
+  .rail-list svg { width: 22px; height: 22px; }
+
+  /* Services */
+  .services-grid {
+    display: grid; grid-template-columns: 1fr minmax(240px, 320px) 1fr; gap: 24px; align-items: center;
+  }
+  .col { display: grid; gap: 20px; }
+  .card {
+    background: var(--white); border-radius: var(--r-card); box-shadow: var(--shadow-soft);
+    padding: 22px 22px 22px 24px; display: flex; gap: 18px; align-items: flex-start;
+    transition: transform .2s ease, box-shadow .2s ease;
+  }
+  .card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lift); }
+  .icon { width: 54px; height: 54px; border-radius: 14px; display: grid; place-items: center; flex-shrink: 0; }
+  .icon svg { width: 28px; height: 28px; }
+  .i-berry { background: #ffe5ed; color: var(--berry); }
+  .i-sun { background: #fff1d6; color: #e08a00; }
+  .i-mint { background: #dcf7ef; color: #1fa684; }
+  .i-sky { background: #e0eeff; color: #2f86ea; }
+  .i-violet { background: #ebe6ff; color: #6b4fe0; }
+  .i-coral { background: #ffe8de; color: #f06a3a; }
+  .card h3 { font-size: 21px; margin-bottom: 4px; }
+  .card p { font-size: 16px; color: var(--muted); line-height: 1.5; }
+  .center-art { display: grid; place-items: center; }
+
+  /* Metrics */
+  .metrics { padding: 0 0 90px; }
+  .metric-strip {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    background: var(--canvas-soft); border: 1px solid var(--divider); border-radius: var(--r-card);
+  }
+  .metric { text-align: center; padding: 30px 16px; }
+  .metric + .metric { border-left: 1px solid var(--divider); }
+  .metric strong { display: block; font-family: var(--font-display); font-weight: 700; font-size: 40px; color: var(--ink); line-height: 1.1; }
+  .metric strong span { color: var(--berry); }
+  .metric small { font-size: 16px; color: var(--muted); }
+
+  /* Steps */
+  .steps { background: var(--white); }
+  .steps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; counter-reset: step; }
+  .step {
+    position: relative; background: var(--canvas-soft); border: 1px solid var(--divider);
+    border-radius: var(--r-card); padding: 30px 26px;
+  }
+  .step::before {
+    counter-increment: step; content: counter(step);
+    display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%;
+    background: var(--night); color: #fff; font-family: var(--font-display); font-weight: 700; font-size: 22px;
+    margin-bottom: 18px;
+  }
+  .step h3 { font-size: 23px; margin-bottom: 8px; }
+  .step p { color: var(--muted); font-size: 17px; }
+
+  /* Pricing */
+  .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; align-items: stretch; }
+  .plan {
+    background: var(--white); border-radius: 20px; box-shadow: var(--shadow-soft);
+    padding: 32px 28px; display: flex; flex-direction: column; gap: 18px; position: relative;
+  }
+  .plan.featured { background: var(--night); color: #fff; box-shadow: var(--shadow-lift); transform: translateY(-8px); }
+  .plan.featured p, .plan.featured li { color: var(--on-night); }
+  .tag {
+    position: absolute; top: -14px; right: 24px; background: var(--cta); color: #fff;
+    font-size: 13px; font-weight: 700; padding: 6px 12px; border-radius: 999px;
+  }
+  .plan h3 { font-size: 24px; }
+  .plan > p { color: var(--muted); font-size: 16px; }
+  .price { font-family: var(--font-display); font-size: 50px; font-weight: 700; line-height: 1; }
+  .price small { font-family: var(--font-body); font-size: 16px; font-weight: 600; color: var(--muted); }
+  .plan.featured .price small { color: var(--on-night); }
+  .plan ul { list-style: none; display: grid; gap: 10px; flex: 1; }
+  .plan li { display: flex; gap: 10px; font-size: 16px; color: var(--muted); }
+  .plan li svg { width: 20px; height: 20px; color: var(--mint); flex-shrink: 0; margin-top: 2px; }
+  .btn-outline { background: transparent; color: var(--ink); border: 1.5px solid var(--divider); }
+  .btn-outline:hover { border-color: var(--berry); color: var(--berry); }
+
+  /* Testimonials */
+  .reviews { background: var(--white); }
+  .reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .review { background: var(--canvas-soft); border: 1px solid var(--divider); border-radius: var(--r-card); padding: 28px; }
+  .stars { color: var(--sun); letter-spacing: 3px; font-size: 20px; margin-bottom: 12px; }
+  .review p { font-size: 17px; margin-bottom: 20px; }
+  .who { display: flex; align-items: center; gap: 12px; }
+  .avatar { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; font-family: var(--font-display); font-weight: 700; color: #fff; }
+  .who b { display: block; font-size: 16px; }
+  .who small { color: var(--muted); font-size: 14px; }
+
+  /* Promo banner */
+  .promo {
+    position: relative; overflow: hidden;
+    background: radial-gradient(circle at 90% 50%, rgba(255, 176, 32, .18), transparent 50%), var(--night-2);
+    border-radius: var(--r-hero); color: #fff;
+    display: grid; grid-template-columns: 1.3fr .7fr; align-items: center; gap: 20px;
+    padding: 50px 54px;
+  }
+  .promo h2 { font-size: clamp(30px, 4vw, 44px); margin-bottom: 14px; }
+  .promo p { color: var(--on-night); font-size: 19px; margin-bottom: 28px; max-width: 520px; }
+  .promo-art svg { width: 100%; max-width: 280px; margin-left: auto; }
+
+  /* Contact */
+  .contact-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 50px; align-items: start; }
+  .contact-info h2 { font-size: clamp(32px, 4vw, 44px); margin: 10px 0 16px; }
+  .contact-info > p { color: var(--muted); font-size: 19px; margin-bottom: 28px; }
+  .contact-list { list-style: none; display: grid; gap: 16px; }
+  .contact-list li { display: flex; align-items: center; gap: 14px; font-weight: 600; }
+  .contact-list .icon { width: 46px; height: 46px; border-radius: 12px; }
+  .contact-list .icon svg { width: 22px; height: 22px; }
+  form {
+    background: var(--white); border-radius: 20px; box-shadow: var(--shadow-soft);
+    padding: 34px; display: grid; gap: 18px;
+  }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  label { display: grid; gap: 6px; font-size: 15px; font-weight: 700; }
+  input, select, textarea {
+    font: inherit; font-size: 16px; color: var(--ink);
+    border: 1.5px solid var(--divider); border-radius: 12px; padding: 13px 14px; background: var(--canvas-soft);
+    transition: border-color .2s ease, box-shadow .2s ease;
+  }
+  input:focus, select:focus, textarea:focus { outline: none; border-color: var(--berry); box-shadow: 0 0 0 4px rgba(255, 94, 138, .14); }
+  textarea { resize: vertical; min-height: 100px; }
+  form .btn { width: 100%; }
+  .form-note { font-size: 14px; color: var(--muted); text-align: center; }
+  .form-ok { display: none; text-align: center; padding: 30px 10px; }
+  .form-ok h3 { font-size: 28px; margin-bottom: 8px; }
+  .form-ok p { color: var(--muted); }
+
+  /* Footer */
+  footer { padding: 40px 0 50px; border-top: 1px solid var(--divider); }
+  .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px; align-items: center; }
+  footer .logo { color: var(--ink); font-size: 22px; }
+  footer .logo-mark { width: 32px; height: 32px; }
+  .foot-links { display: flex; flex-wrap: wrap; gap: 24px; font-size: 15px; color: var(--muted); }
+  .foot-links a:hover { color: var(--ink); }
+  .copy { width: 100%; font-size: 14px; color: var(--muted); }
+
+  /* Corner notice + WhatsApp */
+  .notice {
+    position: fixed; left: 20px; bottom: 20px; z-index: 20;
+    background: var(--white); border-radius: var(--r-card); box-shadow: var(--shadow-lift);
+    padding: 14px 40px 14px 14px; display: flex; align-items: center; gap: 12px; max-width: 320px;
+    font-size: 15px; font-weight: 600;
+  }
+  .notice svg { width: 44px; height: 44px; flex-shrink: 0; }
+  .notice b { color: var(--berry); }
+  .notice button {
+    position: absolute; top: 8px; right: 8px; width: 26px; height: 26px; border-radius: 50%;
+    border: 0; background: var(--canvas); color: var(--ink); cursor: pointer; font-size: 16px; line-height: 1;
+  }
+  .wa {
+    position: fixed; right: 20px; bottom: 72px; z-index: 20;
+    width: 60px; height: 60px; border-radius: 50%; background: #25d366; color: #fff;
+    display: grid; place-items: center; box-shadow: 0 10px 26px rgba(37, 211, 102, .4);
+    transition: transform .2s ease;
+  }
+  .wa:hover { transform: scale(1.07); }
+  .wa svg { width: 32px; height: 32px; }
+
+  /* Responsive */
+  @media (max-width: 980px) {
+    .hero-grid { grid-template-columns: 1fr; padding-top: 40px; }
+    .hero-art { max-width: 420px; margin: 0 auto; }
+    .services-grid { grid-template-columns: 1fr 1fr; }
+    .center-art { grid-column: 1 / -1; order: -1; max-width: 260px; margin: 0 auto; }
+    .pricing-grid, .reviews-grid, .steps-grid { grid-template-columns: 1fr; max-width: 520px; margin: 0 auto; }
+    .plan.featured { transform: none; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .promo { grid-template-columns: 1fr; padding: 40px 30px; }
+    .promo-art { display: none; }
+  }
+  @media (max-width: 760px) {
+    body { font-size: 17px; }
+    section { padding: 64px 0; }
+    .wrap { padding: 0 16px; }
+    .hero { padding: 14px 14px 46px; border-radius: 22px; }
+    .nav-links, .nav-actions .btn-ghost { display: none; }
+    .hero-grid { padding: 34px 6px 0; }
+    .services-grid { grid-template-columns: 1fr; }
+    .metric-strip { grid-template-columns: 1fr 1fr; }
+    .metric:nth-child(3) { border-left: 0; }
+    .metric:nth-child(n+3) { border-top: 1px solid var(--divider); }
+    .row { grid-template-columns: 1fr; }
+    form { padding: 24px; }
+    .notice { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Reusable symbols -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="g-cta" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff5e8a"/><stop offset="1" stop-color="#ffb347"/>
+    </linearGradient>
+  </defs>
+  <symbol id="paw" viewBox="0 0 24 24"><g fill="currentColor"><ellipse cx="12" cy="16" rx="5" ry="4.2"/><circle cx="5.5" cy="10" r="2.3"/><circle cx="9.3" cy="6" r="2.3"/><circle cx="14.7" cy="6" r="2.3"/><circle cx="18.5" cy="10" r="2.3"/></g></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="star4" viewBox="0 0 20 20"><path d="M10 0 C11 7 13 9 20 10 C13 11 11 13 10 20 C9 13 7 11 0 10 C7 9 9 7 10 0Z" fill="currentColor"/></symbol>
+</svg>
+
+<header class="hero-shell">
+  <div class="wrap">
+    <div class="hero">
+      <nav class="nav" aria-label="Principal">
+        <a href="#" class="logo" aria-label="Patitas, inicio">
+          <svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="url(#g-cta)"/><use href="#paw" x="8" y="8" width="24" height="24" color="#fff"/></svg>
+          Patitas
+        </a>
+        <div class="nav-links">
+          <a href="#servicios">Servicios</a>
+          <a href="#como-funciona">Cómo funciona</a>
+          <a href="#precios">Precios</a>
+          <a href="#opiniones">Opiniones</a>
+        </div>
+        <div class="nav-actions">
+          <a href="#contacto" class="btn btn-ghost">Llámanos</a>
+          <a href="#contacto" class="btn btn-cta">Reservar</a>
+        </div>
+      </nav>
+
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <span class="badge"><b>★ 4,9</b> · Más de 300 familias nos confían a su perro</span>
+          <h1>Paseos felices para perros con <em>energía de sobra</em></h1>
+          <p>Paseadores de confianza, grupos pequeños y fotos en directo para que sepas en todo momento lo bien que se lo está pasando.</p>
+          <div class="hero-actions">
+            <a href="#contacto" class="btn btn-cta btn-lg">Reservar paseo de prueba <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          </div>
+          <div class="reassure"><svg aria-hidden="true"><use href="#check"/></svg> El primer paseo es gratis · Sin permanencia</div>
+        </div>
+
+        <div class="hero-art" aria-hidden="true">
+          <svg viewBox="0 0 420 400">
+            <!-- orbit path & stars -->
+            <ellipse cx="210" cy="215" rx="190" ry="150" fill="none" stroke="#4a3f8f" stroke-width="2" stroke-dasharray="4 10"/>
+            <circle cx="210" cy="215" r="150" fill="#241a55"/>
+            <circle cx="210" cy="215" r="112" fill="#2e2369"/>
+            <use href="#star4" x="40" y="60" width="22" height="22" color="#ffb020"/>
+            <use href="#star4" x="360" y="110" width="16" height="16" color="#ff5e8a"/>
+            <use href="#star4" x="345" y="330" width="20" height="20" color="#5aa9ff"/>
+            <use href="#star4" x="62" y="300" width="14" height="14" color="#3cc9a7"/>
+            <!-- paw trail -->
+            <use href="#paw" x="24" y="190" width="22" height="22" color="#5d50a8" transform="rotate(-20 35 201)"/>
+            <use href="#paw" x="52" y="150" width="20" height="20" color="#5d50a8" transform="rotate(-10 62 160)"/>
+            <use href="#paw" x="86" y="116" width="18" height="18" color="#5d50a8"/>
+            <!-- floating ball -->
+            <g class="float">
+              <circle cx="345" cy="205" r="26" fill="#3cc9a7"/>
+              <path d="M322 194 Q345 210 368 194 M322 216 Q345 200 368 216" fill="none" stroke="#fff" stroke-width="3" opacity=".8"/>
+            </g>
+            <!-- dog -->
+            <g class="float" style="animation-delay:.4s">
+              <path class="tail" d="M282 300 Q330 290 326 238" fill="none" stroke="#e9a253" stroke-width="18" stroke-linecap="round"/>
+              <ellipse cx="210" cy="300" rx="84" ry="66" fill="#f4b56a"/>
+              <ellipse cx="210" cy="314" rx="50" ry="42" fill="#fde3bf"/>
+              <ellipse cx="168" cy="360" rx="28" ry="15" fill="#f4b56a"/>
+              <ellipse cx="252" cy="360" rx="28" ry="15" fill="#f4b56a"/>
+              <circle cx="210" cy="180" r="80" fill="#f4b56a"/>
+              <path d="M140 126 Q98 136 104 222 Q130 228 150 168 Z" fill="#b86b3a"/>
+              <path d="M280 126 Q322 136 316 222 Q290 228 270 168 Z" fill="#b86b3a"/>
+              <ellipse cx="210" cy="212" rx="46" ry="34" fill="#fde3bf"/>
+              <ellipse cx="174" cy="200" rx="12" ry="7" fill="#ff8fab" opacity=".55"/>
+              <ellipse cx="246" cy="200" rx="12" ry="7" fill="#ff8fab" opacity=".55"/>
+              <circle cx="180" cy="166" r="10" fill="#17113a"/><circle cx="183" cy="162" r="3.5" fill="#fff"/>
+              <circle cx="240" cy="166" r="10" fill="#17113a"/><circle cx="243" cy="162" r="3.5" fill="#fff"/>
+              <ellipse cx="210" cy="194" rx="14" ry="10" fill="#17113a"/>
+              <path d="M210 204 Q210 220 195 220 M210 204 Q210 220 225 220" fill="none" stroke="#17113a" stroke-width="3" stroke-linecap="round"/>
+              <path d="M201 219 Q210 244 219 219 Z" fill="#ff6b8b"/>
+              <!-- bandana -->
+              <path d="M146 246 Q210 276 274 246 L246 286 Q210 302 174 286 Z" fill="url(#g-cta)"/>
+              <circle cx="210" cy="290" r="11" fill="#ffb020" stroke="#fff" stroke-width="3"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="rail">
+      <p>Recomendados por clínicas y tiendas del barrio</p>
+      <div class="rail-list">
+        <span><svg aria-hidden="true"><use href="#paw"/></svg>VetSol</span>
+        <span><svg aria-hidden="true"><use href="#paw"/></svg>Clínica Huellas</span>
+        <span><svg aria-hidden="true"><use href="#paw"/></svg>Can&amp;Co</span>
+        <span><svg aria-hidden="true"><use href="#paw"/></svg>Bigotes</span>
+        <span><svg aria-hidden="true"><use href="#paw"/></svg>Peludos Store</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="servicios">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow"><svg width="16" height="16" aria-hidden="true"><use href="#paw"/></svg> Servicios</span>
+        <h2>Todo lo que tu perro necesita, sin salir de casa</h2>
+        <p>Nos adaptamos a su energía, a su edad y a tu horario.</p>
+      </div>
+
+      <div class="services-grid">
+        <div class="col">
+          <article class="card">
+            <div class="icon i-berry"><svg aria-hidden="true"><use href="#paw"/></svg></div>
+            <div><h3>Paseos en grupo</h3><p>Máximo 4 perros por paseador, agrupados por tamaño y carácter.</p></div>
+          </article>
+          <article class="card">
+            <div class="icon i-sun">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+            </div>
+            <div><h3>Paseos individuales</h3><p>Ideales para cachorros, perros mayores o los que prefieren ir a su ritmo.</p></div>
+          </article>
+          <article class="card">
+            <div class="icon i-mint">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11 12 4l8.5 7v8.5a1 1 0 0 1-1 1h-5v-6h-5v6h-5a1 1 0 0 1-1-1Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg>
+            </div>
+            <div><h3>Guardería de día</h3><p>Un espacio con jardín para jugar, descansar y socializar mientras trabajas.</p></div>
+          </article>
+        </div>
+
+        <div class="center-art" aria-hidden="true">
+          <svg viewBox="0 0 300 320">
+            <circle cx="150" cy="170" r="140" fill="#e6e0ff"/>
+            <use href="#star4" x="30" y="40" width="20" height="20" color="#ffb020"/>
+            <use href="#star4" x="250" y="70" width="14" height="14" color="#ff5e8a"/>
+            <use href="#star4" x="255" y="250" width="18" height="18" color="#5aa9ff"/>
+            <g class="float">
+              <ellipse cx="150" cy="262" rx="70" ry="52" fill="#8a7bd6"/>
+              <ellipse cx="150" cy="274" rx="40" ry="32" fill="#ece8ff"/>
+              <circle cx="150" cy="150" r="70" fill="#8a7bd6"/>
+              <path d="M98 92 L82 40 L128 82 Z" fill="#6b5cc4"/>
+              <path d="M202 92 L218 40 L172 82 Z" fill="#6b5cc4"/>
+              <ellipse cx="150" cy="178" rx="40" ry="30" fill="#ece8ff"/>
+              <circle cx="125" cy="140" r="9" fill="#17113a"/><circle cx="128" cy="136" r="3" fill="#fff"/>
+              <circle cx="175" cy="140" r="9" fill="#17113a"/><circle cx="178" cy="136" r="3" fill="#fff"/>
+              <ellipse cx="150" cy="164" rx="12" ry="8" fill="#17113a"/>
+              <path d="M150 172 Q150 186 138 186 M150 172 Q150 186 162 186" fill="none" stroke="#17113a" stroke-width="3" stroke-linecap="round"/>
+              <!-- phone with location pin -->
+              <rect x="196" y="196" width="54" height="86" rx="10" fill="#17113a"/>
+              <rect x="202" y="204" width="42" height="68" rx="6" fill="#5aa9ff"/>
+              <path d="M223 220a10 10 0 0 1 10 10c0 8-10 18-10 18s-10-10-10-18a10 10 0 0 1 10-10Z" fill="#fff"/>
+              <circle cx="223" cy="230" r="4" fill="#ff5e8a"/>
+              <ellipse cx="200" cy="236" rx="16" ry="12" fill="#8a7bd6"/>
+            </g>
+          </svg>
+        </div>
+
+        <div class="col">
+          <article class="card">
+            <div class="icon i-sky">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5a7 7 0 0 1 7 7c0 5.5-7 12-7 12s-7-6.5-7-12a7 7 0 0 1 7-7Z" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="9.5" r="2.6" fill="currentColor"/></svg>
+            </div>
+            <div><h3>GPS y fotos en directo</h3><p>Sigue la ruta desde el móvil y recibe fotos de cada paseo.</p></div>
+          </article>
+          <article class="card">
+            <div class="icon i-violet">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="9" width="19" height="8" rx="3" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="7" cy="18.5" r="2" fill="currentColor"/><circle cx="17" cy="18.5" r="2" fill="currentColor"/><path d="M6 9l2-4h8l2 4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg>
+            </div>
+            <div><h3>Recogida a domicilio</h3><p>Pasamos a buscarlo y lo dejamos en casa limpio y cansado.</p></div>
+          </article>
+          <article class="card">
+            <div class="icon i-coral">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5a2.5 2.5 0 0 0-2 4L16 19.5a2.5 2.5 0 1 0 4-2 2.5 2.5 0 1 0-2-4L8.5 4a2.5 2.5 0 1 0-1.5.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+            </div>
+            <div><h3>Educación básica</h3><p>Llamada, paseo sin tirones y buenos modales con refuerzo positivo.</p></div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="metrics">
+    <div class="wrap">
+      <div class="metric-strip">
+        <div class="metric"><strong>+1.200</strong><small>paseos cada mes</small></div>
+        <div class="metric"><strong>4,9<span>★</span></strong><small>en opiniones de Google</small></div>
+        <div class="metric"><strong>98<span>%</span></strong><small>de clientes repiten</small></div>
+        <div class="metric"><strong>6</strong><small>barrios cubiertos</small></div>
+      </div>
+    </div>
+  </div>
+
+  <section id="como-funciona" class="steps">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow"><svg width="16" height="16" aria-hidden="true"><use href="#paw"/></svg> Cómo funciona</span>
+        <h2>Empezar es más fácil que ponerle la correa</h2>
+      </div>
+      <div class="steps-grid">
+        <div class="step"><h3>Reserva tu prueba</h3><p>Rellena el formulario o escríbenos por WhatsApp. Te respondemos en menos de 1 hora.</p></div>
+        <div class="step"><h3>Nos conocemos</h3><p>Vamos a tu casa, conocemos a tu perro y te presentamos a su paseador fijo.</p></div>
+        <div class="step"><h3>¡A pasear!</h3><p>Elige días y horarios. Recibes fotos y la ruta de cada paseo en tu móvil.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="precios">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow"><svg width="16" height="16" aria-hidden="true"><use href="#paw"/></svg> Precios</span>
+        <h2>Planes claros, sin letra pequeña</h2>
+        <p>Cancela o cambia de plan cuando quieras.</p>
+      </div>
+      <div class="pricing-grid">
+        <div class="plan">
+          <h3>Paseo suelto</h3>
+          <p>Para días puntuales.</p>
+          <div class="price">14 € <small>/ paseo</small></div>
+          <ul>
+            <li><svg aria-hidden="true"><use href="#check"/></svg>Paseo en grupo de 1 hora</li>
+            <li><svg aria-hidden="true"><use href="#check"/></svg>Fotos del paseo</li>
+            <li><svg aria-hidden="true"><use href="#check"/></svg>Recogida a domicilio</li>
+          </ul>
+          <a href="#contacto" class="btn btn-outline">Reservar</a>
+        </div>
+        <div class="plan featured">
+          <span class="tag">El más elegido</span>
+          <h3>Plan semanal</h3>
+          <p>De lunes a viernes.</p>
+          <div class="price">59 € <small>/ semana</small></div>
+          <ul>
+            <li><svg aria-hidden="true"><use href="#check"/></svg>5 paseos en grupo de 1 hora</li>
+            <li><svg aria-hidden="true"><use href="#check"/></svg>Paseador fijo</li>
+            <li><svg aria-hidden="true"><use href="#check"/></svg>GPS y fotos en directo</li>
+            <li><svg aria-hidden="true"><use href="#check"/></svg>Recogida a domicilio</li>
+          </ul>
+          <a href="#contacto" class="btn btn-cta">Empezar con la prueba gratis</a>
+        </div>
+        <div class="plan">
+          <h3>Guardería</h3>
+          <p>Para jornadas largas.</p>
+          <div class="price">25 € <small>/ día</small></div>
+          <ul>
+            <li><svg aria-hidden="true"><use href="#check"/></svg>De 8:00 a 19:00</li>
+            <li><svg aria-hidden="true"><use href="#check"/></svg>Juego en jardín y descanso</li>
+            <li><svg aria-hidden="true"><use href="#check"/></svg>Fotos durante el día</li>
+          </ul>
+          <a href="#contacto" class="btn btn-outline">Reservar</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="opiniones" class="reviews">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow"><svg width="16" height="16" aria-hidden="true"><use href="#paw"/></svg> Opiniones</span>
+        <h2>Lo que dicen sus humanos</h2>
+      </div>
+      <div class="reviews-grid">
+        <figure class="review">
+          <div class="stars" aria-label="5 de 5 estrellas">★★★★★</div>
+          <p>“Toby vuelve agotado y feliz. Las fotos de cada paseo me alegran el día en la oficina.”</p>
+          <figcaption class="who"><span class="avatar" style="background:#ff5e8a">L</span><div><b>Laura M.</b><small>Dueña de Toby</small></div></figcaption>
+        </figure>
+        <figure class="review">
+          <div class="stars" aria-label="5 de 5 estrellas">★★★★★</div>
+          <p>“Luna era muy miedosa con otros perros. Con su paseador fijo ha ganado muchísima confianza.”</p>
+          <figcaption class="who"><span class="avatar" style="background:#3cc9a7">J</span><div><b>Javier R.</b><small>Dueño de Luna</small></div></figcaption>
+        </figure>
+        <figure class="review">
+          <div class="stars" aria-label="5 de 5 estrellas">★★★★★</div>
+          <p>“Puntuales, cariñosos y súper fáciles de contactar. La guardería es nuestro salvavidas.”</p>
+          <figcaption class="who"><span class="avatar" style="background:#5aa9ff">C</span><div><b>Carmen y Pablo</b><small>Dueños de Rocky</small></div></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="promo">
+        <div>
+          <h2>¿Primer paseo? Invitamos nosotros</h2>
+          <p>Reserva hoy un paseo de prueba gratis y conoce a su futuro paseador sin ningún compromiso.</p>
+          <a href="#contacto" class="btn btn-cta btn-lg">Quiero mi paseo gratis <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+        <div class="promo-art" aria-hidden="true">
+          <svg viewBox="0 0 280 240">
+            <use href="#star4" x="20" y="30" width="18" height="18" color="#ffb020"/>
+            <use href="#star4" x="230" y="20" width="14" height="14" color="#ff5e8a"/>
+            <g class="float">
+              <!-- gift box with bone -->
+              <rect x="60" y="110" width="160" height="110" rx="14" fill="url(#g-cta)"/>
+              <rect x="48" y="88" width="184" height="36" rx="10" fill="#ff8a6a"/>
+              <rect x="128" y="88" width="24" height="132" fill="#ffb020"/>
+              <path d="M140 88 C110 50 80 60 96 84 Z M140 88 C170 50 200 60 184 84 Z" fill="#ffb020"/>
+              <g transform="rotate(-18 150 50)">
+                <rect x="104" y="38" width="92" height="22" rx="11" fill="#fde3bf"/>
+                <circle cx="104" cy="38" r="13" fill="#fde3bf"/><circle cx="104" cy="60" r="13" fill="#fde3bf"/>
+                <circle cx="196" cy="38" r="13" fill="#fde3bf"/><circle cx="196" cy="60" r="13" fill="#fde3bf"/>
+              </g>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contacto">
+    <div class="wrap contact-grid">
+      <div class="contact-info">
+        <span class="eyebrow"><svg width="16" height="16" aria-hidden="true"><use href="#paw"/></svg> Contacto</span>
+        <h2>Reserva tu paseo de prueba</h2>
+        <p>Déjanos tus datos y te llamamos hoy mismo para organizar el primer paseo.</p>
+        <ul class="contact-list">
+          <li><span class="icon i-mint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg></span>600 000 000</li>
+          <li><span class="icon i-sky"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M3.5 7l8.5 6 8.5-6" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></span>hola@patitas.es</li>
+          <li><span class="icon i-sun"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></span>Lunes a sábado, de 8:00 a 20:00</li>
+        </ul>
+      </div>
+
+      <form name="reserva" method="POST" data-netlify="true" id="form">
+        <input type="hidden" name="form-name" value="reserva">
+        <div class="row">
+          <label>Tu nombre<input name="nombre" required autocomplete="name" placeholder="Laura"></label>
+          <label>Teléfono<input name="telefono" type="tel" required autocomplete="tel" placeholder="600 000 000"></label>
+        </div>
+        <div class="row">
+          <label>Nombre de tu perro<input name="perro" placeholder="Toby"></label>
+          <label>Servicio
+            <select name="servicio">
+              <option>Paseo en grupo</option>
+              <option>Paseo individual</option>
+              <option>Guardería de día</option>
+              <option>Aún no lo sé</option>
+            </select>
+          </label>
+        </div>
+        <label>Cuéntanos sobre él (opcional)<textarea name="mensaje" placeholder="Edad, tamaño, si se lleva bien con otros perros..."></textarea></label>
+        <button class="btn btn-cta btn-lg" type="submit">Reservar paseo gratis <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+        <p class="form-note">Te llamamos en menos de 24 h. No compartimos tus datos.</p>
+      </form>
+      <div class="form-ok" id="form-ok" role="status">
+        <h3>¡Guau, recibido! 🐾</h3>
+        <p>Te llamamos muy pronto para organizar el primer paseo.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <a href="#" class="logo">
+      <svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="url(#g-cta)"/><use href="#paw" x="8" y="8" width="24" height="24" color="#fff"/></svg>
+      Patitas
+    </a>
+    <div class="foot-links">
+      <a href="#servicios">Servicios</a>
+      <a href="#precios">Precios</a>
+      <a href="#opiniones">Opiniones</a>
+      <a href="#contacto">Contacto</a>
+      <a href="#">Aviso legal</a>
+      <a href="#">Privacidad</a>
+    </div>
+    <p class="copy">© 2026 Patitas. Proyecto de muestra.</p>
+  </div>
+</footer>
+
+<div class="notice" id="notice" role="note">
+  <svg viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="12" fill="#fff1d6"/><use href="#paw" x="10" y="10" width="24" height="24" color="#e08a00"/></svg>
+  <span>Esta semana quedan <b>3 plazas</b> en la guardería</span>
+  <button type="button" aria-label="Cerrar aviso" onclick="document.getElementById('notice').remove()">×</button>
+</div>
+
+<a class="wa" href="#contacto" aria-label="Escríbenos por WhatsApp">
+  <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3Zm0 23.6a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6Zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8.9 3.8.8a3.3 3.3 0 0 0 2.2-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.2-.3-.3-.7-.5Z"/></svg>
+</a>
+
+<script>
+  // On Netlify the form is captured by Netlify Forms. Show a friendly message instead of leaving the page.
+  const form = document.getElementById('form');
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    try {
+      await fetch('/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams(new FormData(form)).toString()
+      });
+    } catch (err) { /* offline preview: still show the confirmation */ }
+    form.style.display = 'none';
+    document.getElementById('form-ok').style.display = 'block';
+  });
+</script>
+</body>
+</html>
