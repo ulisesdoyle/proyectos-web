@@ -397,7 +397,7 @@ b { font-weight: 700; }
   .hero { padding: 7vh 0 5vh; }
   .stage { justify-content: flex-start; padding-top: 9vh; }
   .btn { height: 52px; font-size: 16px; }
-  .cta .btn { flex: 1 1 140px; }
+  .cta .btn { flex: 1 1 140px; padding: 0 16px; white-space: nowrap; }
 }
 
 @media (prefers-reduced-motion: reduce) {
